@@ -1,4 +1,63 @@
+# ==========================================
+# SÉCURITÉ & SECRETS (NE JAMAIS COMMITER)
+# ==========================================
+
+# Clés privées et certificats
+*.pem
+*.key
+*.pub
+id_rsa
+id_rsa*
+id_ed25519
+id_ed25519*
+*.crt
+*.pfx
+*.p12
+
+# Mots de passe, tokens et credentials
+*vault_token*
+*.vault
+.env
+.env.*
+!.env.example
+secrets.yml
+secrets.yaml
+credentials.yml
+credentials.json
+.vault_pass
+.vault_password
+
+# ==========================================
+# ANSIBLE & INFRASTRUCTURE
+# ==========================================
+
+# Logs et fichiers temporaires Ansible
 *.retry
 *.log
-.vault_token
+ansible.log
+.ansible/
 .bck/
+
+# État Terraform (secrets potentiels en clair)
+*.tfstate
+*.tfstate.*
+*.tfvars
+!.tfvars.example
+.terraform/
+
+# Cloud CLI credentials
+.aws/
+.gcp/
+.azure/
+
+# ==========================================
+# SYSTEME & EDITEURS
+# ==========================================
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
