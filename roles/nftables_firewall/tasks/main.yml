@@ -1,0 +1,22 @@
+---
+- name: Installation du paquet NFTables
+  ansible.builtin.apt:
+    name: nftables
+    state: present
+    update_cache: true
+
+- name: Deploiement de la configuration du firewall via Template Jinja2
+  ansible.builtin.template:
+    src: nftables.conf.j2
+    dest: /etc/nftables.conf
+    owner: root
+    group: root
+    mode: '0750'
+    validate: 'nft -c -f %s'
+  notify: Restart nftables
+
+- name: S'assurer que le service NFTables est demarre et active au boot
+  ansible.builtin.service:
+    name: nftables
+    state: started
+    enabled: true

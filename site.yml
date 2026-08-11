@@ -1,0 +1,6 @@
+---
+- name: Application de la politique de securite sur toute l'infrastructure
+  hosts: all
+  become: true
+  roles:
+    - nftables_firewall

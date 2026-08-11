@@ -1,0 +1,8 @@
+---
+# Politique par défaut du pare-feu
+nftables_firewall_default_policy: "drop"
+nftables_firewall_ssh_port: 22
+
+# Listes de ports et sous-réseaux autorisés (vides par défaut)
+nftables_firewall_allowed_tcp_ports: []
+nftables_firewall_trusted_subnets: []

@@ -1,0 +1,41 @@
+#!/usr/sbin/nft -f
+
+# Réinitialisation complète des règles existantes
+flush ruleset
+
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy {{ nftables_firewall_default_policy }};
+
+        # Autoriser le trafic sur l'interface de loopback
+        iif "lo" accept
+
+        # Autoriser les connexions déjà établies et reliées
+        ct state established,related accept
+
+        # Règle vitale : Accès SSH de management
+        tcp dport {{ nftables_firewall_ssh_port }} accept
+
+        {% if nftables_firewall_allowed_tcp_ports | length > 0 %}
+        # Ports TCP publics autorisés
+        {% for port in nftables_firewall_allowed_tcp_ports %}
+        tcp dport {{ port }} accept
+        {% endfor %}
+        {% endif %}
+
+        {% if nftables_firewall_trusted_subnets | length > 0 and nftables_firewall_db_port is defined %}
+        # Flux applicatifs restreints (ex: Web vers DB)
+        {% for subnet in nftables_firewall_trusted_subnets %}
+        ip saddr {{ subnet }} tcp dport {{ nftables_firewall_db_port }} accept
+        {% endfor %}
+        {% endif %}
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}

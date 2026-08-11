@@ -1,0 +1,33 @@
+---
+- name: Verify
+  hosts: instance
+  gather_facts: true
+  tasks:
+    - name: Verifier que le paquet nftables est installe
+      ansible.builtin.package_facts:
+
+    - name: Assertion - paquet nftables installe
+      ansible.builtin.assert:
+        that: "'nftables' in ansible_facts.packages"
+        fail_msg: "Le paquet nftables n'est pas installe"
+
+    - name: Verifier l'existence et les permissions de /etc/nftables.conf
+      ansible.builtin.stat:
+        path: /etc/nftables.conf
+      register: nft_conf
+
+    - name: Assertion - fichier de conf existe avec les bons droits
+      ansible.builtin.assert:
+        that:
+          - nft_conf.stat.exists
+          - nft_conf.stat.pw_name == "root"
+          - nft_conf.stat.mode == "0750"
+        fail_msg: "Le fichier /etc/nftables.conf est absent ou mal configure"
+
+    - name: Verifier que le service nftables est active au demarrage
+      ansible.builtin.service_facts:
+
+    - name: Assertion - service nftables actif
+      ansible.builtin.assert:
+        that: "ansible_facts.services['nftables.service'].status == 'enabled'"
+        fail_msg: "Le service nftables n'est pas active au demarrage"

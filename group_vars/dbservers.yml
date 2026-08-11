@@ -1,0 +1,6 @@
+---
+nftables_firewall_allowed_tcp_ports: []
+nftables_firewall_trusted_subnets:
+  - "192.168.1.189/32"  # Accès autorisé uniquement depuis DEB-TP-01 (srv-web-01)
+  - "192.168.1.190/32"  # Accès autorisé uniquement depuis DEB-TP-02 (srv-web-02)
+nftables_firewall_db_port: 5432
