@@ -61,3 +61,10 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# OpenTofu / Terraform
+tofu-provisioning/.terraform/
+tofu-provisioning/terraform.tfvars
+tofu-provisioning/*.tfstate
+tofu-provisioning/*.tfstate.backup
+tofu-provisioning/.terraform.lock.hcl
