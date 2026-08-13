@@ -1,70 +1,29 @@
-# ==========================================
-# SÉCURITÉ & SECRETS (NE JAMAIS COMMITER)
-# ==========================================
-
-# Clés privées et certificats
-*.pem
-*.key
-*.pub
-id_rsa
-id_rsa*
-id_ed25519
-id_ed25519*
-*.crt
-*.pfx
-*.p12
-
-# Mots de passe, tokens et credentials
-*vault_token*
-*.vault
-.env
-.env.*
-!.env.example
-secrets.yml
-secrets.yaml
-credentials.yml
-credentials.json
-.vault_pass
-.vault_password
-
-# ==========================================
-# ANSIBLE & INFRASTRUCTURE
-# ==========================================
-
-# Logs et fichiers temporaires Ansible
-*.retry
-*.log
-ansible.log
-.ansible/
-.bck/
-
-# État Terraform (secrets potentiels en clair)
+# OpenTofu / Terraform
+.terraform/
+.tofu/
 *.tfstate
 *.tfstate.*
+*.tfstate.backup
 *.tfvars
-!.tfvars.example
-.terraform/
+*.tfvars.json
+.terraform.lock.hcl
 
-# Cloud CLI credentials
-.aws/
-.gcp/
-.azure/
+# Ansible
+*.retry
+.ansible/
+*.log
 
-# ==========================================
-# SYSTEME & EDITEURS
-# ==========================================
+# Sécurité & Clés SSH
+*.pem
+*.key
+id_rsa
+id_ed25519
+id_ansible
+!*.pub
 
-.DS_Store
-Thumbs.db
+# Système & Éditeurs
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-
-# OpenTofu / Terraform
-tofu-provisioning/.terraform/
-tofu-provisioning/terraform.tfvars
-tofu-provisioning/*.tfstate
-tofu-provisioning/*.tfstate.backup
-tofu-provisioning/.terraform.lock.hcl
