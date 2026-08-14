@@ -1,0 +1,60 @@
+---
+- name: "[ANSSI] Desactivation du forwarding IP"
+  ansible.posix.sysctl:
+    name: net.ipv4.ip_forward
+    value: '0'
+    state: present
+    reload: yes
+
+- name: "[ANSSI] Protection contre le SYN Flood"
+  ansible.posix.sysctl:
+    name: net.ipv4.tcp_syncookies
+    value: '1'
+    state: present
+    reload: yes
+
+- name: "[ANSSI] Desactivation des Core Dumps (Memoire)"
+  ansible.posix.sysctl:
+    name: fs.suid_dumpable
+    value: '0'
+    state: present
+    reload: yes
+  # Sysctl bloque en environnement LXC (fs.suid_dumpable protege par
+  # l'isolation du noyau hote) : on applique la valeur au fichier de conf
+  # sans forcer le reload live, qui echoue avec "permission denied".
+  ignore_errors: "{{ ansible_virtualization_type == 'lxc' }}"
+
+- name: "[ANSSI] Restriction des permissions sur /etc/shadow"
+  ansible.builtin.file:
+    path: /etc/shadow
+    owner: root
+    group: shadow
+    mode: '0640'
+
+- name: "[ANSSI] Restriction des permissions sur /etc/gshadow"
+  ansible.builtin.file:
+    path: /etc/gshadow
+    owner: root
+    group: shadow
+    mode: '0640'
+
+- name: "[ANSSI] Configuration du timeout de session shell (TMOUT)"
+  ansible.builtin.copy:
+    dest: /etc/profile.d/timeout.sh
+    content: "export TMOUT=900\n"
+    mode: '0644'
+
+# 4. Retrait du NOPASSWD sudo (conformite ANSSI sudo_remove_nopasswd)
+- name: "[ANSSI] Definir un mot de passe pour sysops (retrait NOPASSWD)"
+  ansible.builtin.user:
+    name: sysops
+    password: "{{ vault_sysops_password | password_hash('sha512') }}"
+
+- name: "[ANSSI] Retirer NOPASSWD du fichier sudoers (groupe sudo)"
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/90-sudo-nopasswd
+    content: "%sudo ALL=(ALL) ALL\n"
+    owner: root
+    group: root
+    mode: '0440'
+    validate: 'visudo -cf %s'

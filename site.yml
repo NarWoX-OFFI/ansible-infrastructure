@@ -1,6 +1,7 @@
 ---
-- name: Application de la politique de securite sur toute l'infrastructure
+- name: Application de la securite et conformite ANSSI
   hosts: all
   become: true
   roles:
     - nftables_firewall
+    - hardening_compliance
