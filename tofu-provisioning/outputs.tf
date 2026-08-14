@@ -8,20 +8,8 @@ output "db_ip" {
 
 resource "local_file" "ansible_inventory" {
   filename = "${path.module}/../inventory/hosts_dynamic.yml"
-  content  = <<-EOT
-  all:
-    vars:
-      ansible_user: rudolph
-      ansible_ssh_private_key_file: ~/.ssh/id_ansible
-      ansible_python_interpreter: /usr/bin/python3
-    children:
-      webservers:
-        hosts:
-          srv-web-01:
-            ansible_host: 192.168.1.192
-      dbservers:
-        hosts:
-          srv-db-01:
-            ansible_host: 192.168.1.193
-  EOT
+  content  = templatefile("${path.module}/templates/hosts_dynamic.yml.tpl", {
+    web_ip = "192.168.1.192"
+    db_ip  = "192.168.1.193"
+  })
 }
